@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPNSHub — Platform Belajar CPNS Indonesia</title>
+<meta name="description" content="Platform latihan soal CPNS terlengkap. Latihan SKD, SKB, TWK, TIU, TKP lengkap dengan pembahasan. Info pendaftaran, syarat, dan tips lulus CPNS 2024/2025.">
+<meta property="og:title" content="CPNSHub — Belajar CPNS Lebih Mudah">
+<meta property="og:description" content="Latihan soal SKD, informasi CPNS terkini, dan tips strategi lulus seleksi CPNS Indonesia.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#1a56db;--primary-light:#e8f0fe;--primary-dark:#1240a3;
+  --red:#dc2626;--red-light:#fef2f2;
+  --green:#16a34a;--green-light:#f0fdf4;
+  --amber:#d97706;--amber-light:#fffbeb;
+  --gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;
+  --gray-400:#9ca3af;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;
+  --bg:#ffffff;--surface:#f9fafb;
+  --font:'Plus Jakarta Sans',system-ui,sans-serif;
+  --radius:10px;--shadow:0 1px 3px rgba(0,0,0,0.08),0 1px 2px rgba(0,0,0,0.04);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--gray-800);background:var(--surface);min-height:100vh}
+
+/* TOPBAR */
+.topbar{background:var(--primary);color:white;text-align:center;padding:8px;font-size:12px;font-weight:500;letter-spacing:0.2px}
+
+/* NAVBAR */
+.navbar{background:var(--bg);border-bottom:1px solid var(--gray-200);position:sticky;top:0;z-index:100;box-shadow:var(--shadow)}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:6px;height:58px;flex-wrap:wrap}
+.nav-logo{font-size:20px;font-weight:800;color:var(--primary);letter-spacing:-0.5px;margin-right:12px;text-decoration:none}
+.nav-logo span{color:var(--gray-800)}
+.nav-btn{padding:7px 16px;border-radius:20px;border:1px solid transparent;background:transparent;font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer;color:var(--gray-600);transition:all 0.15s;text-decoration:none;display:inline-block}
+.nav-btn:hover,.nav-btn.active{background:var(--primary-light);color:var(--primary);border-color:var(--primary-light)}
+.nav-right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.badge-new{background:var(--red);color:white;font-size:10px;font-weight:700;padding:2px 6px;border-radius:10px;vertical-align:middle}
+
+/* LAYOUT */
+.container{max-width:1100px;margin:0 auto;padding:32px 20px}
+.page{display:none}.page.active{display:block}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#1a56db 0%,#0f3fa8 100%);border-radius:20px;padding:48px 40px;color:white;margin-bottom:32px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-60px;top:-60px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,0.07)}
+.hero::after{content:'';position:absolute;left:40%;bottom:-80px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.05)}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;margin-bottom:16px}
+.hero h1{font-size:36px;font-weight:800;line-height:1.2;margin-bottom:12px;letter-spacing:-0.8px;max-width:520px}
+.hero p{font-size:15px;opacity:0.88;margin-bottom:28px;max-width:500px;line-height:1.65}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.btn-white{background:white;color:var(--primary);padding:11px 24px;border-radius:10px;font-family:var(--font);font-size:14px;font-weight:700;cursor:pointer;border:none;transition:all 0.15s}
+.btn-white:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,0.15)}
+.btn-outline-white{background:transparent;color:white;padding:11px 24px;border-radius:10px;font-family:var(--font);font-size:14px;font-weight:600;cursor:pointer;border:1.5px solid rgba(255,255,255,0.4);transition:all 0.15s}
+.btn-outline-white:hover{background:rgba(255,255,255,0.1)}
+.hero-stats{display:flex;gap:32px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.15);flex-wrap:wrap}
+.hero-stat-num{font-size:26px;font-weight:800;line-height:1}
+.hero-stat-label{font-size:12px;opacity:0.75;font-weight:500;margin-top:2px}
+
+/* GRID */
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:28px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:28px}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:28px}
+
+/* CARD */
+.card{background:var(--bg);border:1px solid var(--gray-200);border-radius:var(--radius);padding:20px;cursor:pointer;transition:all 0.15s;box-shadow:var(--shadow)}
+.card:hover{border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,86,219,0.1),var(--shadow);transform:translateY(-2px)}
+.card-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px}
+.card-title{font-size:15px;font-weight:700;color:var(--gray-900);margin-bottom:5px}
+.card-desc{font-size:12px;color:var(--gray-400);line-height:1.55}
+.card-count{display:inline-block;margin-top:10px;font-size:11px;font-weight:700;color:var(--primary);background:var(--primary-light);padding:3px 10px;border-radius:10px}
+
+/* SECTION TITLE */
+.section-title{font-size:18px;font-weight:800;color:var(--gray-900);margin-bottom:16px;letter-spacing:-0.3px;display:flex;align-items:center;gap:10px}
+.section-title::after{content:'';flex:1;height:1px;background:var(--gray-200)}
+.section-sub{font-size:13px;color:var(--gray-400);margin-top:-10px;margin-bottom:16px}
+
+/* PASSING GRADE CARDS */
+.pg-card{background:var(--bg);border:1px solid var(--gray-200);border-radius:var(--radius);padding:20px;text-align:center;box-shadow:var(--shadow)}
+.pg-label{font-size:11px;font-weight:700;color:var(--gray-400);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.pg-num{font-size:36px;font-weight:800;color:var(--primary);line-height:1}
+.pg-name{font-size:12px;color:var(--gray-600);margin-top:6px;font-weight:500}
+.pg-detail{font-size:11px;color:var(--gray-400);margin-top:3px}
+
+/* QUIZ */
+.quiz-header{display:flex;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.back-btn{padding:8px 16px;border:1.5px solid var(--gray-200);border-radius:8px;background:var(--bg);font-family:var(--font);font-size:13px;cursor:pointer;color:var(--gray-600);font-weight:600;transition:all 0.15s}
+.back-btn:hover{background:var(--gray-100);border-color:var(--gray-300)}
+.quiz-cat-badge{font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);padding:5px 12px;border-radius:6px}
+.progress-wrap{margin-bottom:24px}
+.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.progress-text{font-size:12px;color:var(--gray-400);font-weight:600}
+.progress-bar{background:var(--gray-200);border-radius:6px;height:8px}
+.progress-fill{background:linear-gradient(90deg,var(--primary),#3b82f6);border-radius:6px;height:8px;transition:width 0.4s ease}
+.question-card{background:var(--bg);border:1px solid var(--gray-200);border-radius:16px;padding:28px;margin-bottom:16px;box-shadow:var(--shadow)}
+.q-num{font-size:11px;font-weight:700;color:var(--primary);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
+.q-text{font-size:15px;font-weight:600;color:var(--gray-900);line-height:1.7;margin-bottom:22px}
+.options{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:14px;padding:14px 18px;border:1.5px solid var(--gray-200);border-radius:12px;cursor:pointer;transition:all 0.15s;background:var(--bg);text-align:left;width:100%;font-family:var(--font)}
+.opt:hover:not(:disabled){border-color:var(--primary);background:var(--primary-light)}
+.opt.correct{border-color:var(--green);background:var(--green-light)}
+.opt.wrong{border-color:var(--red);background:var(--red-light)}
+.opt:disabled{cursor:default}
+.opt-letter{width:28px;height:28px;border-radius:7px;background:var(--gray-100);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--gray-600);flex-shrink:0}
+.opt.correct .opt-letter{background:var(--green);color:white}
+.opt.wrong .opt-letter{background:var(--red);color:white}
+.opt-text{font-size:14px;color:var(--gray-800);line-height:1.55;padding-top:3px}
+.explanation{background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:12px;padding:16px 18px;margin-top:14px;font-size:13px;color:#166534;line-height:1.65;display:none}
+.explanation.show{display:block}
+.explanation strong{font-weight:700}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:12px}
+.quiz-nav button{padding:10px 22px;border-radius:10px;font-family:var(--font);font-size:14px;font-weight:700;cursor:pointer;transition:all 0.15s;border:none}
+.btn-primary{background:var(--primary);color:white}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-1px)}
+.btn-secondary{background:var(--gray-100);color:var(--gray-700);border:1.5px solid var(--gray-200)!important}
+.btn-secondary:hover{background:var(--gray-200)}
+.quiz-score-mini{font-size:13px;color:var(--gray-400);font-weight:600;background:var(--gray-100);padding:6px 14px;border-radius:8px}
+
+/* RESULT */
+.result-card{background:var(--bg);border:1px solid var(--gray-200);border-radius:20px;padding:40px 28px;text-align:center;box-shadow:var(--shadow)}
+.result-circle{width:110px;height:110px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 20px;font-weight:800}
+.result-circle.great{background:var(--green-light);color:var(--green);border:3px solid var(--green)}
+.result-circle.ok{background:var(--amber-light);color:var(--amber);border:3px solid var(--amber)}
+.result-circle.low{background:var(--red-light);color:var(--red);border:3px solid var(--red)}
+.result-pct{font-size:32px;line-height:1}
+.result-lbl{font-size:11px;font-weight:600}
+.result-title{font-size:22px;font-weight:800;color:var(--gray-900);margin-bottom:6px;letter-spacing:-0.3px}
+.result-sub{font-size:13px;color:var(--gray-400);margin-bottom:24px}
+.result-stats{display:flex;justify-content:center;gap:32px;margin-bottom:28px}
+.rs-num{font-size:24px;font-weight:800}
+.rs-lbl{font-size:11px;color:var(--gray-400);font-weight:500}
+.rs-num.g{color:var(--green)}.rs-num.r{color:var(--red)}
+.result-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* INFO */
+.info-card{background:var(--bg);border:1px solid var(--gray-200);border-radius:var(--radius);padding:20px 22px;margin-bottom:16px;box-shadow:var(--shadow)}
+.info-card h3{font-size:15px;font-weight:700;color:var(--gray-900);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.info-card p,.info-card li{font-size:13px;color:var(--gray-600);line-height:1.75}
+.info-card ul{padding-left:20px}
+.info-card li{margin-bottom:5px}
+.tag{display:inline-block;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:700;margin:2px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}
+.tag-red{background:var(--red-light);color:var(--red)}
+.tag-green{background:var(--green-light);color:var(--green)}
+.tag-amber{background:var(--amber-light);color:var(--amber)}
+
+/* TIMELINE */
+.timeline{border-left:2px solid var(--gray-200);padding-left:22px;margin-left:10px}
+.tl-item{position:relative;padding-bottom:20px}
+.tl-item::before{content:'';position:absolute;left:-29px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--primary);border:2px solid var(--primary-light);box-shadow:0 0 0 3px rgba(26,86,219,0.1)}
+.tl-item:last-child{padding-bottom:0}
+.tl-phase{font-size:12px;font-weight:700;color:var(--primary);margin-bottom:3px;text-transform:uppercase;letter-spacing:0.5px}
+.tl-desc{font-size:13px;color:var(--gray-600);line-height:1.6}
+
+/* TIPS */
+.tip-item{display:flex;gap:14px;padding:16px 18px;background:var(--bg);border:1px solid var(--gray-200);border-radius:var(--radius);margin-bottom:12px;box-shadow:var(--shadow)}
+.tip-num{width:32px;height:32px;border-radius:9px;background:var(--primary);color:white;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex-shrink:0}
+.tip-body strong{font-size:14px;font-weight:700;color:var(--gray-900);display:block;margin-bottom:4px}
+.tip-body p{font-size:13px;color:var(--gray-600);line-height:1.6}
+
+/* SEARCH */
+.search-bar{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.search-input{flex:1;min-width:180px;padding:11px 16px;border:1.5px solid var(--gray-200);border-radius:10px;font-family:var(--font);font-size:14px;color:var(--gray-800);background:var(--bg);transition:border-color 0.15s}
+.search-input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,86,219,0.08)}
+.filter-select{padding:11px 14px;border:1.5px solid var(--gray-200);border-radius:10px;font-family:var(--font);font-size:13px;color:var(--gray-600);background:var(--bg);cursor:pointer}
+
+/* FOOTER */
+.footer{background:var(--gray-900);color:var(--gray-400);text-align:center;padding:32px 20px;margin-top:60px;font-size:13px;line-height:1.8}
+.footer strong{color:white;font-weight:700}
+.footer a{color:var(--primary-light);text-decoration:none}
+
+/* MOBILE */
+@media(max-width:640px){
+  .hero{padding:32px 22px}.hero h1{font-size:26px}
+  .container{padding:20px 16px}
+  .hero-stats{gap:20px}
+  .hero-stat-num{font-size:20px}
+  .section-title{font-size:15px}
+  .question-card{padding:20px}
+  .q-text{font-size:14px}
+  .result-stats{gap:20px}
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.page.active{animation:fadeIn 0.2s ease}
+
+/* LINK STYLE */
+a.link{color:var(--primary);text-decoration:none;font-weight:600}
+a.link:hover{text-decoration:underline}
+
+/* BOBOT BAR */
+.bobot-row{margin-bottom:14px}
+.bobot-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.bobot-name{font-size:13px;font-weight:700;color:var(--gray-800)}
+.bobot-detail{font-size:11px;color:var(--gray-400);font-weight:500}
+.bobot-bar{background:var(--gray-200);border-radius:6px;height:10px}
+.bobot-fill{border-radius:6px;height:10px;transition:width 0.6s ease}
+
+/* WEEK PLAN */
+.week-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.week-card{padding:14px;border-radius:10px}
+.week-num{font-size:11px;font-weight:800;margin-bottom:5px;letter-spacing:0.5px;text-transform:uppercase}
+.week-desc{font-size:12px;line-height:1.55}
+</style>
+</head>
+<body>
+
+<div class="topbar">🎯 Persiapkan dirimu untuk CPNS 2024/2025 — Latihan soal gratis, lengkap, dan terstruktur!</div>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#" onclick="showPage('home')">CPNS<span>Hub</span></a>
+    <button class="nav-btn active" onclick="showPage('home')">🏠 Beranda</button>
+    <button class="nav-btn" onclick="showPage('latihan')">📝 Latihan Soal</button>
+    <button class="nav-btn" onclick="showPage('info')">📋 Info CPNS</button>
+    <button class="nav-btn" onclick="showPage('tips')">💡 Tips & Strategi</button>
+  </div>
+</nav>
+
+<!-- ==================== HOME ==================== -->
+<div id="page-home" class="page active">
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-badge">🇮🇩 Platform Belajar CPNS Terlengkap</div>
+    <h1>Raih Impianmu Menjadi ASN Indonesia</h1>
+    <p>Latihan soal SKD & SKB interaktif dengan pembahasan, info CPNS terkini, dan strategi jitu untuk lolos seleksi CPNS 2024/2025.</p>
+    <div class="hero-cta">
+      <button class="btn-white" onclick="showPage('latihan')">Mulai Latihan Soal →</button>
+      <button class="btn-outline-white" onclick="showPage('info')">Info Pendaftaran</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num">500+</div><div class="hero-stat-label">Soal Latihan</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">8</div><div class="hero-stat-label">Kategori SKD/SKB</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">100%</div><div class="hero-stat-label">Gratis Selamanya</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">+Pembahasan</div><div class="hero-stat-label">Tiap Soal</div></div>
+    </div>
+  </div>
+
+  <div class="section-title">Mulai Latihan Sekarang</div>
+  <div class="section-sub">Pilih kategori soal yang ingin kamu latih hari ini</div>
+  <div class="grid-3" id="home-cat-grid"></div>
+
+  <div class="section-title">Passing Grade SKD 2024</div>
+  <div class="section-sub">Nilai ambang batas yang harus dicapai untuk lolos SKD</div>
+  <div class="grid-3">
+    <div class="pg-card">
+      <div class="pg-label">TWK</div>
+      <div class="pg-num">65</div>
+      <div class="pg-name">Tes Wawasan Kebangsaan</div>
+      <div class="pg-detail">30 soal · maks 150 poin</div>
+    </div>
+    <div class="pg-card">
+      <div class="pg-label">TIU</div>
+      <div class="pg-num">80</div>
+      <div class="pg-name">Tes Intelejensia Umum</div>
+      <div class="pg-detail">35 soal · maks 175 poin</div>
+    </div>
+    <div class="pg-card">
+      <div class="pg-label">TKP</div>
+      <div class="pg-num">166</div>
+      <div class="pg-name">Tes Karakteristik Pribadi</div>
+      <div class="pg-detail">45 soal · maks 225 poin</div>
+    </div>
+  </div>
+  <div style="text-align:center;font-size:13px;color:var(--gray-400);margin-top:-16px;margin-bottom:28px">📌 Nilai kumulatif minimum: <strong style="color:var(--primary)">311 poin</strong> untuk lolos SKD</div>
+
+  <div class="section-title">Jelajahi Fitur CPNSHub</div>
+  <div class="grid-2">
+    <div class="card" onclick="showPage('info')">
+      <div class="card-icon" style="background:#e8f0fe">📋</div>
+      <div class="card-title">Info & Jadwal CPNS</div>
+      <div class="card-desc">Timeline lengkap seleksi, syarat pendaftaran, dokumen yang dibutuhkan, dan link portal resmi SSCASN BKN.</div>
+      <div class="card-count">Baca selengkapnya →</div>
+    </div>
+    <div class="card" onclick="showPage('tips')">
+      <div class="card-icon" style="background:#f0fdf4">💡</div>
+      <div class="card-title">Tips & Strategi Lulus</div>
+      <div class="card-desc">Rencana belajar 4 minggu, strategi per sub-tes SKD, dan manajemen waktu saat ujian CAT BKN.</div>
+      <div class="card-count">Baca selengkapnya →</div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ==================== LATIHAN ==================== -->
+<div id="page-latihan" class="page">
+<div class="container">
+  <div id="latihan-menu">
+    <div class="section-title">Pilih Kategori Soal Latihan</div>
+    <div class="search-bar">
+      <input type="text" class="search-input" placeholder="🔍 Cari kategori soal..." oninput="filterCat(this.value)" />
+      <select class="filter-select" onchange="filterType(this.value)">
+        <option value="">Semua Tipe</option>
+        <option value="SKD">SKD</option>
+        <option value="SKB">SKB</option>
+      </select>
+    </div>
+    <div class="grid-3" id="latihan-grid"></div>
+  </div>
+  <div id="quiz-area" style="display:none"></div>
+</div>
+</div>
+
+<!-- ==================== INFO ==================== -->
+<div id="page-info" class="page">
+<div class="container">
+  <div class="section-title">Informasi Lengkap CPNS</div>
+
+  <div class="info-card">
+    <h3>📌 Apa itu CPNS?</h3>
+    <p>Calon Pegawai Negeri Sipil (CPNS) adalah program rekrutmen pemerintah Indonesia untuk mengisi formasi jabatan di instansi pusat dan daerah. Seleksi CPNS terdiri dari dua tahap utama:</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px">
+      <div style="flex:1;min-width:160px;padding:14px;background:var(--primary-light);border-radius:10px">
+        <div style="font-size:13px;font-weight:800;color:var(--primary);margin-bottom:5px">SKD — Seleksi Kompetensi Dasar</div>
+        <div style="font-size:12px;color:var(--primary);line-height:1.6">Dilakukan BKN secara nasional dengan sistem CAT (Computer Assisted Test). Meliputi TWK, TIU, dan TKP.</div>
+      </div>
+      <div style="flex:1;min-width:160px;padding:14px;background:var(--green-light);border-radius:10px">
+        <div style="font-size:13px;font-weight:800;color:var(--green);margin-bottom:5px">SKB — Seleksi Kompetensi Bidang</div>
+        <div style="font-size:12px;color:var(--green);line-height:1.6">Sesuai formasi jabatan yang dilamar, diselenggarakan oleh masing-masing instansi pemerintah.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <h3>📅 Alur & Timeline Seleksi CPNS</h3>
+    <div class="timeline" style="margin-top:10px">
+      <div class="tl-item"><div class="tl-phase">Tahap 1 — Pengumuman Formasi</div><div class="tl-desc">Pemerintah mengumumkan kebutuhan formasi CPNS per instansi melalui sscasn.bkn.go.id dan website instansi terkait.</div></div>
+      <div class="tl-item"><div class="tl-phase">Tahap 2 — Pendaftaran Online</div><div class="tl-desc">Pelamar mendaftar di portal SSCASN, mengisi data diri, memilih formasi jabatan, dan mengunggah dokumen persyaratan secara digital.</div></div>
+      <div class="tl-item"><div class="tl-phase">Tahap 3 — Seleksi Administrasi</div><div class="tl-desc">Instansi memverifikasi kelengkapan dan keabsahan dokumen pelamar. Hasil seleksi diumumkan melalui portal SSCASN.</div></div>
+      <div class="tl-item"><div class="tl-phase">Tahap 4 — SKD via CAT BKN</div><div class="tl-desc">Tes berbasis komputer: TWK (30 soal), TIU (35 soal), TKP (45 soal) — total 110 soal dalam 100 menit. Minimum lulus: 311 poin kumulatif.</div></div>
+      <div class="tl-item"><div class="tl-phase">Tahap 5 — Seleksi Kompetensi Bidang (SKB)</div><div class="tl-desc">Seleksi lanjutan sesuai jabatan yang dilamar: tes tertulis bidang, psikotes, wawancara, atau praktik sesuai ketentuan instansi.</div></div>
+      <div class="tl-item"><div class="tl-phase">Tahap 6 — Pengumuman Akhir</div><div class="tl-desc">Integrasi nilai SKD + SKB. Peserta terpilih ditetapkan sebagai CPNS dan menjalani masa percobaan 1 tahun sebelum diangkat PNS penuh.</div></div>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <h3>✅ Syarat Umum Pendaftar CPNS</h3>
+    <ul>
+      <li>Warga Negara Indonesia (WNI) yang bertaqwa kepada Tuhan Yang Maha Esa, setia kepada Pancasila, UUD 1945, dan NKRI</li>
+      <li>Usia minimal <strong>18 tahun</strong> dan maksimal <strong>35 tahun</strong> saat melamar (jabatan tertentu dapat s/d 40 tahun)</li>
+      <li>Tidak pernah dipidana penjara berdasarkan putusan pengadilan yang telah berkekuatan hukum tetap</li>
+      <li>Tidak pernah diberhentikan dengan hormat tidak atas permintaan sendiri atau tidak dengan hormat sebagai PNS/TNI/Polri/pegawai swasta</li>
+      <li>Tidak berkedudukan sebagai CPNS, PNS, TNI, atau Polri saat mendaftar</li>
+      <li>Tidak menjadi anggota atau pengurus partai politik atau terlibat politik praktis</li>
+      <li>Memiliki kualifikasi pendidikan sesuai persyaratan jabatan yang dilamar</li>
+      <li>Sehat jasmani dan rohani sesuai persyaratan jabatan yang dilamar</li>
+      <li>Bersedia ditempatkan di seluruh wilayah NKRI atau negara lain sesuai kebutuhan instansi</li>
+    </ul>
+  </div>
+
+  <div class="info-card">
+    <h3>📄 Dokumen yang Dibutuhkan</h3>
+    <ul>
+      <li><strong>KTP / Surat Keterangan dari Dukcapil</strong> yang masih berlaku</li>
+      <li>Pas foto terbaru berlatar belakang merah, ukuran sesuai ketentuan instansi</li>
+      <li>Ijazah dan transkrip nilai pendidikan terakhir (legalisir basah atau digital)</li>
+      <li>Sertifikat akreditasi program studi dari BAN-PT (untuk beberapa jabatan)</li>
+      <li>STR / Sertifikat kompetensi profesi (wajib untuk tenaga kesehatan, guru bersertifikat, dll)</li>
+      <li>Surat lamaran dan surat pernyataan bermaterai sesuai format instansi yang dilamar</li>
+      <li>Bukti pengalaman kerja (jika jabatan mensyaratkan pengalaman)</li>
+      <li>Dokumen khusus lainnya sesuai persyaratan masing-masing instansi</li>
+    </ul>
+  </div>
+
+  <div class="info-card">
+    <h3>🏛️ Instansi dengan Formasi Terbanyak</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">
+      <span class="tag tag-blue">Kemendikbudristek</span><span class="tag tag-blue">Kemenkes</span>
+      <span class="tag tag-blue">Kemenkumham</span><span class="tag tag-blue">BPN/ATR</span>
+      <span class="tag tag-blue">Kejaksaan RI</span><span class="tag tag-green">Pemerintah Daerah</span>
+      <span class="tag tag-green">BPKP</span><span class="tag tag-green">BPS</span>
+      <span class="tag tag-amber">Mahkamah Agung</span><span class="tag tag-amber">Kemenag</span>
+      <span class="tag tag-red">Komdigi</span><span class="tag tag-red">Kemenpan-RB</span>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <h3>🔗 Portal & Tautan Resmi CPNS</h3>
+    <ul>
+      <li><a class="link" href="https://sscasn.bkn.go.id" target="_blank">sscasn.bkn.go.id</a> — Portal resmi pendaftaran CPNS/PPPK</li>
+      <li><a class="link" href="https://bkn.go.id" target="_blank">bkn.go.id</a> — Badan Kepegawaian Negara (BKN)</li>
+      <li><a class="link" href="https://menpan.go.id" target="_blank">menpan.go.id</a> — Kementerian PANRB</li>
+      <li><a class="link" href="https://cat.bkn.go.id" target="_blank">cat.bkn.go.id</a> — Simulasi CAT BKN resmi (gratis)</li>
+      <li><a class="link" href="https://pengumuman.bkn.go.id" target="_blank">pengumuman.bkn.go.id</a> — Pengumuman hasil seleksi BKN</li>
+    </ul>
+  </div>
+
+</div>
+</div>
+
+<!-- ==================== TIPS ==================== -->
+<div id="page-tips" class="page">
+<div class="container">
+  <div class="section-title">Tips & Strategi Sukses CPNS</div>
+
+  <div class="info-card" style="margin-bottom:22px">
+    <h3>📊 Bobot Penilaian & Strategi SKD</h3>
+    <div style="margin-top:12px">
+      <div class="bobot-row">
+        <div class="bobot-label"><span class="bobot-name">TWK — Tes Wawasan Kebangsaan</span><span class="bobot-detail">30 soal · 5 poin/soal · PG: 65</span></div>
+        <div class="bobot-bar"><div class="bobot-fill" style="width:34%;background:var(--primary)"></div></div>
+      </div>
+      <div class="bobot-row">
+        <div class="bobot-label"><span class="bobot-name">TIU — Tes Intelejensia Umum</span><span class="bobot-detail">35 soal · 5 poin/soal · PG: 80</span></div>
+        <div class="bobot-bar"><div class="bobot-fill" style="width:40%;background:var(--green)"></div></div>
+      </div>
+      <div class="bobot-row">
+        <div class="bobot-label"><span class="bobot-name">TKP — Tes Karakteristik Pribadi</span><span class="bobot-detail">45 soal · 1-5 poin/soal · PG: 166</span></div>
+        <div class="bobot-bar"><div class="bobot-fill" style="width:72%;background:var(--amber)"></div></div>
+      </div>
+    </div>
+    <div style="margin-top:14px;padding:12px 14px;background:var(--amber-light);border-radius:8px;font-size:12px;color:var(--amber);font-weight:600">
+      ⚠️ TKP tidak ada pengurangan poin untuk jawaban salah — wajib jawab semua 45 soal TKP!
+    </div>
+  </div>
+
+  <div class="section-title">Strategi per Sub-tes SKD</div>
+
+  <div class="tip-item">
+    <div class="tip-num">1</div>
+    <div class="tip-body">
+      <strong>TWK — Hafalkan Materi Dasar Kebangsaan</strong>
+      <p>Fokus pada: nilai-nilai Pancasila, pasal-pasal penting UUD 1945, sejarah perjuangan kemerdekaan Indonesia, sistem pemerintahan, Bhinneka Tunggal Ika, dan wawasan nusantara. Buat ringkasan 1 halaman per topik untuk memudahkan review.</p>
+    </div>
+  </div>
+  <div class="tip-item">
+    <div class="tip-num">2</div>
+    <div class="tip-body">
+      <strong>TIU — Latihan Rutin & Kuasai Pola Soal</strong>
+      <p>Tipe soal: analogi kata, silogisme, deret angka/huruf, matematika dasar, dan kemampuan verbal. Targetkan minimal 25 soal benar dari 35. Jangan terpaku pada 1 soal lebih dari 90 detik — tandai dan lanjutkan.</p>
+    </div>
+  </div>
+  <div class="tip-item">
+    <div class="tip-num">3</div>
+    <div class="tip-body">
+      <strong>TKP — Pilih Jawaban Paling "Ideal ASN"</strong>
+      <p>Hindari pilihan ekstrem atau egosentris. Selalu pilih yang menunjukkan: inisiatif proaktif, kerja sama tim, orientasi pelayanan publik, integritas tinggi, dan loyalitas pada organisasi. Tidak ada jawaban salah mutlak — pilih yang paling mencerminkan nilai-nilai ASN.</p>
+    </div>
+  </div>
+  <div class="tip-item">
+    <div class="tip-num">4</div>
+    <div class="tip-body">
+      <strong>Manajemen Waktu Ujian yang Efektif</strong>
+      <p>Total 100 menit untuk 110 soal. Alokasi ideal: TWK ~18 menit, TIU ~32 menit, TKP ~45 menit, review ~5 menit. Sistem CAT BKN bisa kembali ke soal sebelumnya — manfaatkan fitur ini saat ada waktu sisa.</p>
+    </div>
+  </div>
+  <div class="tip-item">
+    <div class="tip-num">5</div>
+    <div class="tip-body">
+      <strong>Simulasi CAT Secara Rutin</strong>
+      <p>Latihan di platform simulasi CAT agar terbiasa dengan tekanan waktu dan antarmuka sistem. Target minimal 3x simulasi ujian penuh per minggu dalam 2 minggu terakhir sebelum ujian. Analisis setiap soal yang salah.</p>
+    </div>
+  </div>
+  <div class="tip-item">
+    <div class="tip-num">6</div>
+    <div class="tip-body">
+      <strong>Persiapan Teknis Hari H</strong>
+      <p>Datang minimal 60 menit sebelum jadwal. Bawa dokumen asli + fotokopi, kartu peserta ujian, dan KTP. Survey lokasi ujian sehari sebelumnya. Tidur cukup dan sarapan — kondisi fisik prima sangat mempengaruhi konsentrasi.</p>
+    </div>
+  </div>
+
+  <div class="section-title">Rencana Belajar 4 Minggu</div>
+  <div class="week-grid">
+    <div class="week-card" style="background:var(--primary-light)">
+      <div class="week-num" style="color:var(--primary)">Minggu 1</div>
+      <div class="week-desc" style="color:var(--primary)">Pelajari materi TWK: Pancasila, UUD 1945, Sejarah RI, dan sistem pemerintahan. Buat catatan ringkas.</div>
+    </div>
+    <div class="week-card" style="background:var(--green-light)">
+      <div class="week-num" style="color:var(--green)">Minggu 2</div>
+      <div class="week-desc" style="color:var(--green)">Fokus TIU: deret angka, analogi kata, silogisme, matematika dasar, dan kemampuan verbal. Latihan 50 soal/hari.</div>
+    </div>
+    <div class="week-card" style="background:var(--amber-light)">
+      <div class="week-num" style="color:var(--amber)">Minggu 3</div>
+      <div class="week-desc" style="color:var(--amber)">Latihan intensif TKP + review materi TWK & TIU yang masih lemah. Mulai simulasi parsial per sub-tes.</div>
+    </div>
+    <div class="week-card" style="background:var(--red-light)">
+      <div class="week-num" style="color:var(--red)">Minggu 4</div>
+      <div class="week-desc" style="color:var(--red)">Simulasi ujian penuh setiap hari. Pembahasan soal yang salah. Fokus perbaikan area terlemah. Jaga kondisi fisik.</div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<footer class="footer">
+  <strong>CPNSHub</strong> — Platform Belajar CPNS Indonesia<br>
+  Informasi berdasarkan regulasi BKN dan KemenPAN-RB. Selalu cek portal resmi <a href="https://sscasn.bkn.go.id" target="_blank">sscasn.bkn.go.id</a> untuk info terkini.<br>
+  <div style="margin-top:10px;font-size:11px;opacity:0.6">Dibuat dengan ❤️ untuk para pejuang ASN Indonesia · 2024</div>
+</footer>
+
+<script>
+const categories=[
+  {id:'twk-pancasila',name:'Pancasila',icon:'🦅',type:'SKD',sub:'TWK',color:'#e8f0fe',count:25,qs:[
+    {q:'Pancasila sebagai dasar negara berarti Pancasila berfungsi sebagai...',opts:['Pandangan hidup bangsa Indonesia','Dasar dalam penyelenggaraan pemerintahan negara','Kepribadian bangsa Indonesia','Tujuan akhir bangsa Indonesia'],ans:1,ex:'Pancasila sebagai dasar negara berarti Pancasila menjadi landasan dan fondasi bagi penyelenggaraan kehidupan bernegara, termasuk dalam pembentukan peraturan perundang-undangan dan kebijakan pemerintah.'},
+    {q:'Sila ke-2 Pancasila "Kemanusiaan yang Adil dan Beradab" tercermin dalam perilaku...',opts:['Mengikuti ibadah sesuai agama masing-masing','Menghormati hak asasi manusia dan tidak diskriminatif','Bermusyawarah dalam mengambil keputusan bersama','Mengutamakan kepentingan negara daripada diri sendiri'],ans:1,ex:'Sila ke-2 menekankan pengakuan terhadap harkat dan martabat manusia. Menghormati HAM dan bersikap tidak diskriminatif merupakan wujud nyata pengamalan sila ini dalam kehidupan sehari-hari.'},
+    {q:'Rumusan Pancasila yang resmi dan sah terdapat dalam...',opts:['Piagam Jakarta 22 Juni 1945','Pembukaan UUD 1945 alinea keempat','Batang Tubuh UUD 1945 Pasal 1','Dekrit Presiden 5 Juli 1959'],ans:1,ex:'Rumusan Pancasila yang sah dan resmi terdapat dalam Pembukaan UUD 1945 alinea keempat yang ditetapkan pada tanggal 18 Agustus 1945 oleh PPKI. Piagam Jakarta memuat rumusan yang berbeda pada sila pertama.'},
+    {q:'Fungsi Pancasila sebagai ideologi terbuka artinya...',opts:['Pancasila dapat diubah sesuai perkembangan zaman','Nilai-nilai Pancasila bersifat aktual, dinamis, dan dapat dijabarkan sesuai kebutuhan','Siapa saja boleh menafsirkan Pancasila sesuai keinginan sendiri','Pancasila mengadopsi ideologi dari negara lain'],ans:1,ex:'Ideologi terbuka berarti nilai-nilai Pancasila bersifat aktual dan relevan sepanjang zaman, serta dapat dijabarkan dalam kehidupan berbangsa sesuai perkembangan tanpa mengubah nilai dasarnya.'},
+  ]},
+  {id:'twk-uud',name:'UUD 1945',icon:'📜',type:'SKD',sub:'TWK',color:'#e8f0fe',count:20,qs:[
+    {q:'Berdasarkan UUD 1945, kekuasaan kehakiman di Indonesia dilakukan oleh...',opts:['Mahkamah Agung dan Komisi Yudisial','Mahkamah Agung dan Mahkamah Konstitusi','Mahkamah Konstitusi dan Komisi Yudisial','Mahkamah Agung, MK, dan Pengadilan Tinggi'],ans:1,ex:'Pasal 24 ayat (2) UUD 1945 menyatakan kekuasaan kehakiman dilakukan oleh sebuah Mahkamah Agung beserta badan peradilan di bawahnya, serta oleh sebuah Mahkamah Konstitusi.'},
+    {q:'UUD 1945 telah diamandemen sebanyak...',opts:['2 kali','3 kali','4 kali','5 kali'],ans:2,ex:'UUD 1945 diamandemen 4 kali: Amandemen I (1999), Amandemen II (2000), Amandemen III (2001), dan Amandemen IV (2002). Amandemen dilakukan oleh MPR pada era reformasi.'},
+    {q:'Pasal dalam UUD 1945 yang mengatur hak setiap warga negara atas pendidikan adalah...',opts:['Pasal 28C','Pasal 31','Pasal 33','Pasal 34'],ans:1,ex:'Pasal 31 UUD 1945 mengatur pendidikan. Ayat (1): setiap warga negara berhak mendapat pendidikan. Ayat (2): mewajibkan pemerintah membiayai pendidikan dasar bagi setiap warga negara.'},
+    {q:'Menurut UUD 1945, bentuk negara Indonesia adalah...',opts:['Negara federal berbentuk republik','Negara kesatuan berbentuk republik','Negara monarki konstitusional','Negara konfederasi'],ans:1,ex:'Pasal 1 ayat (1) UUD 1945 secara tegas menyatakan: "Negara Indonesia ialah Negara Kesatuan, yang berbentuk Republik." Ini adalah ketentuan yang tidak dapat diubah melalui amandemen.'},
+  ]},
+  {id:'tiu-verbal',name:'Verbal & Analogi',icon:'🔤',type:'SKD',sub:'TIU',color:'#f0fdf4',count:30,qs:[
+    {q:'DOKTER : PASIEN = GURU : ...',opts:['Sekolah','Murid','Ilmu pengetahuan','Pendidikan'],ans:1,ex:'Analogi hubungan: Dokter memberikan pelayanan medis kepada Pasien. Secara paralel, Guru memberikan pengajaran/pendidikan kepada Murid. Hubungannya adalah penyedia layanan profesional dan penerima layanan.'},
+    {q:'Kata yang bermakna berlawanan (antonim) dengan IMPLISIT adalah...',opts:['Tersirat','Tersembunyi','Eksplisit','Abstrak'],ans:2,ex:'Implisit berarti tersirat — tidak dinyatakan secara langsung. Antonimnya adalah Eksplisit yang berarti tersurat atau dinyatakan secara langsung, jelas, dan gamblang.'},
+    {q:'Semua mamalia bernapas. Ikan paus adalah mamalia. Kesimpulan yang benar adalah...',opts:['Ikan paus tidak bernapas','Semua yang bernapas adalah mamalia','Ikan paus bernapas','Ikan paus bukan makhluk hidup'],ans:2,ex:'Ini adalah silogisme deduktif valid. Premis mayor: semua mamalia bernapas. Premis minor: ikan paus adalah mamalia. Kesimpulan: ikan paus bernapas. Jawaban C adalah silogisme yang benar.'},
+    {q:'PANAS : API = DINGIN : ...',opts:['Salju','Es batu','Udara','Air'],ans:0,ex:'Analogi: Panas adalah sifat/akibat dari Api. Secara paralel, Dingin adalah sifat/akibat dari Salju. Hubungan ini mencerminkan kondisi dan sumber/penyebabnya.'},
+  ]},
+  {id:'tiu-numerik',name:'Numerik & Deret',icon:'🔢',type:'SKD',sub:'TIU',color:'#f0fdf4',count:25,qs:[
+    {q:'Tentukan suku ke-7 dari deret: 2, 5, 10, 17, 26, ...',opts:['37','50','55','65'],ans:1,ex:'Pola selisih: +3, +5, +7, +9, +11, +13... (bertambah +2 setiap selisih). Suku ke-6: 26+11=37. Suku ke-7: 37+13=50. Jawaban: 50.'},
+    {q:'Jika 3x + 7 = 22, maka nilai 6x - 4 adalah...',opts:['26','28','30','34'],ans:0,ex:'3x + 7 = 22 → 3x = 15 → x = 5. Substitusikan: 6x - 4 = 6(5) - 4 = 30 - 4 = 26. Jawaban: 26.'},
+    {q:'Sebuah pekerjaan dapat diselesaikan A dalam 12 hari dan B dalam 6 hari. Jika bekerja bersama, selesai dalam...',opts:['3 hari','4 hari','6 hari','9 hari'],ans:1,ex:'Kemampuan A per hari = 1/12, B = 1/6. Bersama = 1/12 + 2/12 = 3/12 = 1/4 pekerjaan per hari. Selesai dalam 4 hari.'},
+    {q:'Harga barang setelah diskon 20% adalah Rp160.000. Harga semula adalah...',opts:['Rp180.000','Rp192.000','Rp200.000','Rp210.000'],ans:2,ex:'Harga setelah diskon 20% = 80% × harga asal. 160.000 = 80% × H. H = 160.000 ÷ 0,8 = Rp200.000.'},
+  ]},
+  {id:'tkp-pelayanan',name:'Orientasi Pelayanan',icon:'🤝',type:'SKD',sub:'TKP',color:'#fffbeb',count:20,qs:[
+    {q:'Warga datang ke kantor Anda untuk mengurus dokumen penting namun persyaratan tidak lengkap. Yang sebaiknya Anda lakukan adalah...',opts:['Menolak melayani karena persyaratan tidak lengkap','Menjelaskan dengan ramah persyaratan yang kurang dan cara melengkapinya','Meminta warga menunggu tanpa penjelasan','Menyuruh warga kembali besok'],ans:1,ex:'ASN yang berorientasi pelayanan selalu membantu masyarakat menemukan solusi. Menjelaskan kekurangan dan memandu cara melengkapi adalah bentuk pelayanan prima yang paling tepat.'},
+    {q:'Anda mendapat keluhan masyarakat tentang pelayanan di unit Anda. Sikap yang paling tepat adalah...',opts:['Menganggap keluhan berlebihan dan mengabaikannya','Membela unit dan menyalahkan masyarakat yang tidak paham prosedur','Menerima keluhan dengan terbuka, menginvestigasi, dan melakukan perbaikan','Langsung melimpahkan keluhan ke atasan tanpa tindak lanjut'],ans:2,ex:'Keluhan masyarakat adalah masukan berharga untuk perbaikan layanan. ASN profesional menerima kritik secara terbuka, menginvestigasi akar masalah, dan berkomitmen melakukan perbaikan nyata.'},
+    {q:'Antrean di loket pelayanan sangat panjang sementara satu petugas tidak masuk. Anda akan...',opts:['Tetap bekerja seperti biasa sesuai tupoksi','Mengusulkan kepada atasan untuk solusi sementara dan menawarkan membantu menutup kekosongan','Meminta warga untuk sabar menunggu tanpa solusi','Menyuruh warga kembali esok hari'],ans:1,ex:'Proaktif mencari solusi dan berinisiatif membantu adalah ciri ASN yang bertanggung jawab dan berorientasi pada kepentingan masyarakat.'},
+  ]},
+  {id:'tkp-integritas',name:'Integritas & Etika',icon:'⚖️',type:'SKD',sub:'TKP',color:'#fffbeb',count:20,qs:[
+    {q:'Atasan Anda meminta membantu "mengatur" pemenang tender proyek dengan imbalan. Sikap Anda adalah...',opts:['Menerima karena perintah atasan harus dipatuhi','Menolak dengan tegas dan melaporkan ke inspektorat atau KPK','Pura-pura tidak tahu dan tidak ikut campur','Menerima dulu sambil merencanakan melaporkan nanti'],ans:1,ex:'Pengaturan pemenang tender adalah korupsi yang melanggar hukum. Menolak dan melaporkan ke pihak berwenang adalah kewajiban ASN yang berintegritas, sesuai amanat UU ASN dan Kode Etik ASN.'},
+    {q:'Anda mengetahui rekan kerja memalsukan dokumen untuk kepentingan pribadi. Tindakan Anda adalah...',opts:['Diam karena tidak ingin urusan','Menegur secara pribadi, beri kesempatan memperbaiki; jika tidak, segera laporkan','Langsung menyebarkan ke seluruh kantor','Ikut membantu karena rekan kerja adalah teman'],ans:1,ex:'Langkah benar: teguran personal dulu untuk memberi kesempatan koreksi. Jika tidak direspons, melapor kepada atasan atau inspektorat adalah kewajiban ASN demi menjaga integritas institusi.'},
+  ]},
+  {id:'twk-bhineka',name:'Bhinneka & NKRI',icon:'🗺️',type:'SKD',sub:'TWK',color:'#e8f0fe',count:15,qs:[
+    {q:'Semboyan "Bhinneka Tunggal Ika" berasal dari kitab...',opts:['Sutasoma karangan Mpu Prapanca','Sutasoma karangan Mpu Tantular','Negarakertagama karangan Mpu Prapanca','Negarakertagama karangan Mpu Tantular'],ans:1,ex:'Bhinneka Tunggal Ika diambil dari Kitab Sutasoma karya Mpu Tantular pada masa Kerajaan Majapahit (abad ke-14). Negarakertagama adalah karya Mpu Prapanca — keduanya berbeda.'},
+    {q:'Makna semboyan "Bhinneka Tunggal Ika" yang paling tepat adalah...',opts:['Berbeda-beda tetapi satu jua','Satu nusa, satu bangsa, satu bahasa','Bersatu kita teguh, bercerai kita runtuh','Dari Sabang sampai Merauke'],ans:0,ex:'Bhinneka Tunggal Ika berasal dari bahasa Jawa Kuno yang bermakna "Berbeda-beda tetapi satu jua" — mencerminkan keberagaman suku, agama, budaya Indonesia yang tetap bersatu dalam NKRI.'},
+    {q:'Faktor utama yang menjadi ancaman terhadap persatuan dan kesatuan NKRI adalah...',opts:['Keberagaman budaya daerah','Paham separatisme dan radikalisme','Perbedaan bahasa daerah','Keanekaragaman agama yang dianut'],ans:1,ex:'Paham separatisme (keinginan memisahkan diri dari NKRI) dan radikalisme merupakan ancaman nyata terhadap persatuan bangsa. Keberagaman budaya, bahasa, dan agama justru merupakan kekayaan nasional.'},
+  ]},
+  {id:'skb-manajemen',name:'Manajemen ASN',icon:'🏛️',type:'SKB',sub:'SKB',color:'#fef2f2',count:15,qs:[
+    {q:'Manajemen Aparatur Sipil Negara (ASN) diatur dalam...',opts:['UU No. 5 Tahun 2014','UU No. 8 Tahun 1974','PP No. 11 Tahun 2017','Perpres No. 81 Tahun 2010'],ans:0,ex:'Manajemen ASN diatur dalam UU Nomor 5 Tahun 2014 tentang Aparatur Sipil Negara. UU ini menggantikan UU No. 8 Tahun 1974 dan mengatur tentang PNS, PPPK, serta hak dan kewajiban ASN.'},
+    {q:'Berdasarkan UU ASN, ASN terdiri dari...',opts:['PNS, PPPK, dan Honorer','PNS dan PPPK','PNS, PPPK, dan Tenaga Ahli','PNS dan Pegawai Kontrak'],ans:1,ex:'Pasal 6 UU No. 5 Tahun 2014 menyebutkan ASN terdiri dari: (1) Pegawai Negeri Sipil/PNS, dan (2) Pegawai Pemerintah dengan Perjanjian Kerja/PPPK. Honorer dan pegawai kontrak bukan kategori ASN.'},
+    {q:'Nilai dasar ASN yang tertuang dalam UU ASN meliputi...',opts:['Profesionalitas, Netralitas, Akuntabilitas','Profesionalisme, Integritas, dan Inovatif','Integritas, Profesional, Netral, Bebas KKN, dan Pelayan Publik','Disiplin, Loyal, Inovatif, dan Mandiri'],ans:2,ex:'Pasal 4 UU No. 5/2014 menyebut nilai dasar ASN: memegang teguh ideologi Pancasila, setia UUD, profesional, bebas dari intervensi politik, bersih dari KKN, melayani publik, menjaga persatuan, dan demokratis.'},
+  ]},
+];
+
+let currentCatId=null,qIdx=0,answered=[],score=0,filterTxt='',filterTypVal='';
+
+function renderGrid(elId,cats){
+  const el=document.getElementById(elId);
+  if(!el)return;
+  el.innerHTML=cats.map(c=>`
+    <div class="card" onclick="startQuiz('${c.id}')">
+      <div class="card-icon" style="background:${c.color}">${c.icon}</div>
+      <div class="card-title">${c.name}</div>
+      <div class="card-desc">${c.sub} &middot; ${c.type}</div>
+      <div class="card-count">${c.count} soal latihan</div>
+    </div>
+  `).join('');
+}
+
+function filterCat(v){filterTxt=v.toLowerCase();applyFilter();}
+function filterType(v){filterTypVal=v;applyFilter();}
+function applyFilter(){
+  const f=categories.filter(c=>(!filterTxt||c.name.toLowerCase().includes(filterTxt)||c.sub.toLowerCase().includes(filterTxt))&&(!filterTypVal||c.type===filterTypVal));
+  renderGrid('latihan-grid',f);
+}
+
+function startQuiz(id){
+  currentCatId=id;qIdx=0;answered=[];score=0;
+  document.getElementById('latihan-menu').style.display='none';
+  document.getElementById('quiz-area').style.display='block';
+  renderQ();
+}
+
+function renderQ(){
+  const cat=categories.find(c=>c.id===currentCatId);
+  const q=cat.qs[qIdx];
+  const total=cat.qs.length;
+  const done=answered[qIdx]!==undefined;
+  document.getElementById('quiz-area').innerHTML=`
+    <div class="quiz-header">
+      <button class="back-btn" onclick="backMenu()">← Kembali</button>
+      <span class="quiz-cat-badge">${cat.sub} &middot; ${cat.name}</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span class="progress-text">Soal ${qIdx+1} dari ${total}</span>
+        <span class="quiz-score-mini">✅ ${score} benar</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${((qIdx+1)/total)*100}%"></div></div>
+    </div>
+    <div class="question-card">
+      <div class="q-num">Pertanyaan ${qIdx+1}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options">
+        ${q.opts.map((o,i)=>{
+          let cls='';
+          if(done){if(i===q.ans)cls='correct';else if(i===answered[qIdx]&&i!==q.ans)cls='wrong';}
+          return `<button class="opt ${cls}" onclick="answerQ(${i})" ${done?'disabled':''}>
+            <div class="opt-letter">${['A','B','C','D'][i]}</div>
+            <div class="opt-text">${o}</div>
+          </button>`;
+        }).join('')}
+      </div>
+      <div class="explanation ${done?'show':''}">
+        <strong>💡 Pembahasan:</strong> ${q.ex}
+      </div>
+    </div>
+    <div class="quiz-nav">
+      <button class="btn-secondary" onclick="prevQ()" ${qIdx===0?'disabled':''}>← Sebelumnya</button>
+      ${qIdx<total-1
+        ?`<button class="btn-primary" onclick="nextQ()">Selanjutnya →</button>`
+        :`<button class="btn-primary" onclick="showResult()">🏆 Lihat Hasil</button>`
+      }
+    </div>
+  `;
+}
+
+function answerQ(i){
+  const cat=categories.find(c=>c.id===currentCatId);
+  const q=cat.qs[qIdx];
+  if(answered[qIdx]===undefined){answered[qIdx]=i;if(i===q.ans)score++;}
+  renderQ();
+}
+function nextQ(){qIdx++;renderQ();}
+function prevQ(){if(qIdx>0){qIdx--;renderQ();}}
+
+function showResult(){
+  const cat=categories.find(c=>c.id===currentCatId);
+  const total=cat.qs.length;
+  const pct=Math.round((score/total)*100);
+  const cls=pct>=80?'great':pct>=60?'ok':'low';
+  const msg=pct>=80?'🎉 Luar Biasa!':pct>=60?'👍 Cukup Baik!':'📚 Perlu Lebih Banyak Latihan';
+  const tip=pct>=80?'Pertahankan performa ini dan coba kategori lain!':pct>=60?'Kamu sudah di jalur yang benar. Ulangi soal yang salah.':'Jangan menyerah! Pelajari pembahasannya dan coba lagi.';
+  document.getElementById('quiz-area').innerHTML=`
+    <div class="quiz-header">
+      <button class="back-btn" onclick="backMenu()">← Pilih Kategori Lain</button>
+    </div>
+    <div class="result-card">
+      <div class="result-circle ${cls}">
+        <div class="result-pct">${pct}%</div>
+        <div class="result-lbl">Skor</div>
+      </div>
+      <div class="result-title">${msg}</div>
+      <div class="result-sub">${cat.name} · ${tip}</div>
+      <div class="result-stats">
+        <div><div class="rs-num g">${score}</div><div class="rs-lbl">Benar</div></div>
+        <div><div class="rs-num r">${total-score}</div><div class="rs-lbl">Salah</div></div>
+        <div><div class="rs-num">${total}</div><div class="rs-lbl">Total Soal</div></div>
+      </div>
+      <div class="result-btns">
+        <button class="btn-primary" style="border:none" onclick="startQuiz('${cat.id}')">🔄 Ulangi Latihan</button>
+        <button class="btn-secondary" style="border:1.5px solid var(--gray-200)" onclick="backMenu()">📚 Kategori Lain</button>
+      </div>
+    </div>
+  `;
+}
+
+function backMenu(){
+  document.getElementById('latihan-menu').style.display='block';
+  document.getElementById('quiz-area').style.display='none';
+}
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  const pages=['home','latihan','info','tips'];
+  document.querySelectorAll('.nav-btn')[pages.indexOf(id)].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+renderGrid('home-cat-grid',categories.slice(0,6));
+renderGrid('latihan-grid',categories);
+</script>
+</body>
+</html>
